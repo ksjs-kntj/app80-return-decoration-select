@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app80-return-decoration-select</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 48px;
+    }
+    input, select, button {
+      padding: 10px 12px;
+      font-size: 16px;
+      margin: 6px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>app80-return-decoration-select 🎀🔥★</h1>
+  <p>入力文字を <strong>選んだ装飾パターン</strong> で加工して表示します</p>
+
+  <input id="textInput" type="text" placeholder="文字を入力" />
+  <select id="decorationSelect">
+    <option value="star">★</option>
+    <option value="ribbon">🎀</option>
+    <option value="fire">🔥</option>
+  </select>
+  <button id="btn">実行</button>
+  <p id="result">👉 結果がここに出ます</p>
+
+  <script>
+    // ==================================================
+    // app80-return-decoration-select / script
+    // 目的：入力文字を、選んだ装飾パターンで加工して表示する
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    // TODO: 入力欄, セレクト, ボタン, 結果表示を参照する
+    const textInputEl = document.getElementById('textInput');
+    const decorationSelectEl = document.getElementById('decorationSelect');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義 ---------------------------*/
+    // TODO: 引数を2つ受け取り（文字, 装飾タイプ） → 装飾した文字列を返す
+    // - star → ★◯◯★
+    // - ribbon → 🎀◯◯🎀
+    // - fire → 🔥◯◯🔥
+    const factoryFunc = (textArgumentValue, decoArgumentValue) => {
+      if (decoArgumentValue === 'star') {
+        return `★${textArgumentValue}★`;
+      } else if (decoArgumentValue === 'ribbon') {
+        return `🎀${textArgumentValue}🎀`;
+      } else {
+        return `🔥${textArgumentValue}🔥`;
+      }
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    // TODO: 入力値を取得
+    // TODO: セレクトの値を取得
+    // TODO: recipeFunc に渡して戻り値を受け取り
+    // TODO: 結果表示に反映する
+    const mainFunc = () => {
+      const textValue = textInputEl.value;
+      const decoValue = decorationSelectEl.value;
+      const complatedValue = factoryFunc(textValue, decoValue);
+      resultEl.textContent = complatedValue;
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたらメイン処理を実行する
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
